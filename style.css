@@ -741,6 +741,8 @@
     transform: translateY(0); /* Retire le décalage initial */
     transition: all 0.3s ease-in-out;
     text-align: left;
+    position: relative;
+    border-left: 4px solid var(--primary-color);
 }
 
 /* CARD hover */
@@ -755,6 +757,28 @@
     font-weight: 700;
     color: var(--text-dark);
     margin-bottom: 10px;
+    padding-right: 58px;
+}
+
+.experience-icon {
+    position: absolute;
+    top: 22px;
+    right: 24px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 107, 129, .14);
+    color: var(--primary-color);
+    font-size: 17px;
+    transition: transform .3s ease, background-color .3s ease;
+}
+
+.experience-card:hover .experience-icon {
+    transform: rotate(-8deg) scale(1.08);
+    background: var(--primary-color);
+    color: #fff;
 }
 
 /* Company line */
@@ -769,15 +793,43 @@
     color: var(--primary-color);
 }
 
+.company::before,
+.location::before,
+.date-badge::before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    margin-right: 6px;
+}
+
+.company::before { content: "\f1ad"; }
+.location::before { content: "\f3c5"; }
+.date-badge::before {
+    content: "\f133";
+    font-family: "Font Awesome 6 Free";
+}
+
 .location {
     font-size: 14px;
     color: var(--text-medium);
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 12px;
 }
 
 .accomplishments li {
     font-size: 14px;
     margin-bottom: 8px;
     color: var(--text-medium);
+    padding-left: 5px;
+    list-style: none;
+}
+
+.accomplishments li::before {
+    content: "\f058";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    color: var(--primary-color);
+    margin-right: 8px;
 }
 
 /* BADGE DATE */
@@ -788,6 +840,7 @@
     color: var(--primary-color);
     font-size: 12px;
     font-weight: 700;
+    white-space: nowrap;
 }
 
 /* ANIMATION */
@@ -824,6 +877,18 @@
     }
     .experience-card {
         text-align: left;
+        padding: 22px 20px;
+    }
+
+    .company-info {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .experience-icon {
+        right: 18px;
+        top: 18px;
     }
 }
 
@@ -1190,6 +1255,10 @@
 
 
 /*css contact*/
+#contact {
+    padding: 100px 20px 140px;
+}
+
   :root {
     --primary-pink: #fca5a5;
     --secondary-pink: #fecaca;
@@ -1225,11 +1294,6 @@
     box-shadow: 0 10px 25px rgba(0,0,0,0.1);
     color: var(--text-color);
     gap: 40px;
-    transition: transform 0.3s;
-}
-
-.contact-container:hover {
-    transform: translateY(-5px);
 }
 
 .info-section, .form-section {
@@ -1274,14 +1338,6 @@
     transition: transform 0.3s;
 }
 
-.contact-link:hover i {
-    transform: rotate(15deg) scale(1.2);
-}
-
-.contact-link:hover {
-    color: var(--button-hover);
-}
-
 .follow-me-text {
     display: block;
     margin-top: 30px;
@@ -1305,11 +1361,6 @@
     background-color: var(--primary-pink);
     color: #fff;
     transition: transform 0.3s, background-color 0.3s;
-}
-
-.social-icon-link:hover {
-    background-color: var(--button-hover);
-    transform: scale(1.1);
 }
 
 /* Formulaire */
@@ -1373,13 +1424,32 @@ textarea {
     transition: all 0.3s ease;
 }
 
-.submit-button:hover {
-    background: var(--button-hover);
-    transform: translateY(-3px) scale(1.02);
+@media (hover: hover) and (pointer: fine) {
+    .contact-link:hover i {
+        transform: rotate(15deg) scale(1.2);
+    }
+
+    .contact-link:hover {
+        color: var(--button-hover);
+    }
+
+    .social-icon-link:hover {
+        background-color: var(--button-hover);
+        transform: scale(1.1);
+    }
+
+    .submit-button:hover {
+        background: var(--button-hover);
+        transform: translateY(-3px) scale(1.02);
+    }
 }
 
 /* Responsive */
 @media (max-width: 768px) {
+    #contact {
+        padding-bottom: 100px;
+    }
+
     .contact-container {
         flex-direction: column;
         padding: 30px;
